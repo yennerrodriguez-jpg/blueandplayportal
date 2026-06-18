@@ -1,0 +1,142 @@
+<div id="gameLauncher">
+  <div class="launcherBox">
+    <h2>Choose how you want to play</h2>
+
+    <button id="fullscreenBtn">
+      Open in new tab (Fullscreen)
+    </button>
+
+    <button id="embedBtn">
+      Open Game
+    </button>
+  </div>
+</div>
+
+<script>
+(function () {
+
+    var url = "https://yennerrodriguez-jpg.github.io/reactiontimetester/";
+
+    var launcher = document.getElementById("gameLauncher");
+    var fullscreenBtn = document.getElementById("fullscreenBtn");
+    var embedBtn = document.getElementById("embedBtn");
+
+    // Open inside about:blank
+    fullscreenBtn.onclick = function () {
+
+        var win = window.open("about:blank", "_blank");
+
+        if (!win) {
+            alert("Popup blocked. Allow popups for this site.");
+            return;
+        }
+
+        win.document.write(`
+<!DOCTYPE html>
+<html>
+<head>
+<title>Loading...</title>
+<style>
+html,body{
+margin:0;
+height:100%;
+overflow:hidden;
+background:#000;
+}
+iframe{
+border:none;
+width:100%;
+height:100%;
+}
+</style>
+</head>
+<body>
+<iframe src="${url}" allowfullscreen></iframe>
+</body>
+</html>
+        `);
+
+        win.document.close();
+    };
+
+    // Open inside current page
+    embedBtn.onclick = function () {
+
+        launcher.outerHTML = `
+<div style="position:fixed;top:0;left:0;width:100%;height:100%;background:#000;z-index:99999;">
+<iframe
+src="${url}"
+style="width:100%;height:100%;border:none;"
+allowfullscreen>
+</iframe>
+</div>
+        `;
+
+    };
+
+})();
+</script>
+
+<style>
+#gameLauncher{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,.65);
+display:flex;
+justify-content:center;
+align-items:center;
+z-index:99999;
+font-family:Arial,sans-serif;
+}
+
+.launcherBox{
+background:#fff;
+padding:30px;
+border-radius:14px;
+width:340px;
+text-align:center;
+box-shadow:0 10px 30px rgba(0,0,0,.35);
+}
+
+.launcherBox h2{
+margin:0 0 25px;
+font-size:22px;
+color:#111;
+}
+
+.launcherBox button{
+width:100%;
+padding:16px;
+font-size:17px;
+font-weight:bold;
+border:none;
+border-radius:10px;
+cursor:pointer;
+transition:.2s;
+margin-bottom:15px;
+}
+
+/* Blue button */
+#fullscreenBtn{
+background:#1899d1;
+color:#fff;
+}
+
+#fullscreenBtn:hover{
+background:#1386b9;
+}
+
+/* Black button */
+#embedBtn{
+background:#000;
+color:#fff;
+margin-bottom:0;
+}
+
+#embedBtn:hover{
+background:#222;
+}
+</style>
